@@ -1,0 +1,24 @@
+/* Width and height setting was set in parents stylesheet */
+.widget {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #f8fbff;
+}
+
+/* Header part */
+.header{
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 25px;
+    background: white;
+    border-bottom: 1px solid #dbeafe;
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: 700;
+}

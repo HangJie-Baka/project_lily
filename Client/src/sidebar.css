@@ -1,0 +1,96 @@
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background: white;
+    border-right:1px solid #dbeafe;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* body.dark {
+    background-color: black;
+} */
+
+.chat-list {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 12px;
+}
+
+/* New Chat Button */
+button.newChatBtn {
+    width: fit-content;
+    height: min-content;
+    padding: 10px 20px;
+    border-radius: 8px;
+
+    background-color: #60a5fe;
+    color: white;
+    box-shadow: none;
+    border: none;
+    
+    &:hover {
+        background-color: #3b82f6;
+    }
+}
+
+/* Sidebar Chat Title */
+span.chatTitle {
+    align-items: center;
+}
+
+/* Sidebar chat button */
+button.deleteChatBtn {
+    width: min-content;
+    height: min-content;
+    padding: 10px 5px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #60a5fe;
+    color:  white;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.sidebar button:hover{
+    background: #3b82f6;
+}
+
+/* Chat list */
+.chat-item {
+    padding:12px;
+    margin-top: 8px;
+
+    border-radius: 10px;
+    border: 1px solid black;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.chat-item:hover {
+    background: #eff6ff;
+}
+
+.chat-item.active {
+    background-color: #dbeafe;
+    color: #2563eb;
+    font-weight:bold;
+}

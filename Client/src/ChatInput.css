@@ -1,0 +1,27 @@
+.input-area {
+    padding: 18px;
+    background: white;
+    border-top: 1px solid #dbeafe;
+    display: flex;
+    gap: 10px;
+    height: 100px;
+}
+
+.input-area textarea{
+    flex:1;
+    border: none;
+    border-radius: 15px;
+    padding: 10px;
+    background: #eef6ff;
+    font-size:15px;
+    height: 50px;
+}
+
+.input-area button{
+    width: 48px;
+    border:none;
+    border-radius: 15px;
+    background: #60a5fa;
+    color: white;
+    cursor: pointer;
+}

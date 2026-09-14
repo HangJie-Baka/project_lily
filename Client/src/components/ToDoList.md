@@ -1,0 +1,1 @@
+1. Add a delete chat, edit chat and refresh chat function to each individual chat. 

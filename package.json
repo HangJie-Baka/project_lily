@@ -1,0 +1,16 @@
+{
+    "name": "project-lily",
+    "private": true,
+    "scripts": {
+        "server": "npm start --prefix server",
+        "client": "npm run dev --prefix client",
+        "electron": "npm run electron --prefix client",
+        "electron-wait":"wait-on http://localhost:5173 http://localhost:3000/api/chats && npm run electron",
+        
+        "lily": "concurrently \"npm run server\" \"npm run client\" \"npm run electron-wait\""
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.1",
+        "wait-on": "^9.1.0"
+    }
+}
