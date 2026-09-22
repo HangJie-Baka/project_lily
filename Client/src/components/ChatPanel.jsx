@@ -85,7 +85,7 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
     console.log("EDIT FUNCTION CALLED:", messageIndex, newContent); // Debugging
 
     try {
-      const data = await editChatMessage(
+      const data = await editMessage(
         currentChatId,
         messageIndex,
         newContent

@@ -66,7 +66,7 @@ function App() {
     }
   };
 
-  console.log(currentChatId) //<- debugging the unable to focus issue for textarea
+  // console.log(currentChatId) //<- debugging the unable to focus issue for textarea
 
   return (
     <div className="app-container">
@@ -76,14 +76,19 @@ function App() {
         setCurrentChatId={setCurrentChatId}
         createNewChat={createNewChat}
         handleDeleteChat={handleDeleteChat}
-        />
+      />
+
+      <img
+        src="../public/chibi_avatar.png"
+        alt='avatar'
+      />
 
       <ChatPanel
         messages={messages}
         setMessages={setMessages}
         currentChatId={currentChatId}
         setChats={setChats}
-        />
+      />
     </div>
   );
 }

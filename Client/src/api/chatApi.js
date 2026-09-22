@@ -46,10 +46,10 @@ export async function deleteChat(chatId) {
 
 export async function editMessage(chatId, messageIndex, content) {
     const res = await fetch(
-        ` ${API_URL}/api/chats/${chatId}/messages/${messageIndex}`,
+        `${API_URL}/api/chats/${chatId}/messages/${messageIndex}`,
         {
             method: "PUT",
-            header: {
+            headers: {
                 'Content-Type': "application/json"
             },
             body: JSON.stringify({

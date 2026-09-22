@@ -23,7 +23,7 @@ function ChatMessages({
               <textarea
                 value={editContent}
                 onChange={(e) => setEditContent(e.target.value)}
-              >
+              />
 
               <div className="edit-action">
                 <button
@@ -47,7 +47,6 @@ function ChatMessages({
                 </button>
               </div>
 
-              </textarea>
             </div>
           ) : (
             <div className="bubble">

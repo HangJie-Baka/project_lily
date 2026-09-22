@@ -2,7 +2,8 @@
     flex: 1;
     padding: 25px;
     overflow-y: auto;
-    background: #eef6ff;
+    /* background: #eef6ff; */
+    /* background: transparent; */
     display: flex;
     flex-direction: column;
     gap: 15px;

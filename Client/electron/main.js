@@ -2,14 +2,19 @@ import { app, BrowserWindow} from 'electron';
 
 function createWindow() {
     const win = new BrowserWindow({
-        width: 1200,
-        height: 800,
+        width: 400,
+        height: 500,
+        frame: false,
+        transparent: true,
+        alwaysOnTop: true,
 
         webPreferences: {
             nodeIntegration: false,
             contextIsolation: true
         }
     });
+
+    // win.setAlwaysOnTop(true);
 
     win.loadURL("http://localhost:5173");
 }
