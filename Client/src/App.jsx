@@ -78,10 +78,10 @@ function App() {
         handleDeleteChat={handleDeleteChat}
       />
 
-      <img
+      {/* <img
         src="../public/chibi_avatar.png"
         alt='avatar'
-      />
+      /> */}
 
       <ChatPanel
         messages={messages}

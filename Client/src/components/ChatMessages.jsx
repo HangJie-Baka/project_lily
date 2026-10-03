@@ -21,21 +21,22 @@ function ChatMessages({
           {editingIndex === index ? (
             <div className="edit-area">
               <textarea
+                className="edit-textarea"
                 value={editContent}
                 onChange={(e) => setEditContent(e.target.value)}
               />
 
               <div className="edit-action">
-                <button
+                <button className="cancel-btn"
                   onClick={() => {
                     setEditingIndex(null);
                     setEditContent('');
                   }}
                 >
-                  Cancel ❌
+                  ❌
                 </button>
 
-                <button
+                <button className="save-btn"
                   onClick={() => {
                     onEditMessage(index, editContent);
                     setEditingIndex(null);
@@ -43,7 +44,7 @@ function ChatMessages({
                   }}
                   disabled={loading || !editContent.trim()}
                 >
-                  Save
+                  ✔️
                 </button>
               </div>
 

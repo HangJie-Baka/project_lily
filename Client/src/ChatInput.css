@@ -1,4 +1,7 @@
 .input-area {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
     padding: 18px;
     background: white;
     border-top: 1px solid #dbeafe;
@@ -9,16 +12,23 @@
 
 .input-area textarea{
     flex:1;
+    display: flex;
     border: none;
     border-radius: 15px;
     padding: 10px;
     background: #eef6ff;
     font-size:15px;
-    height: 50px;
+    padding: 20px;
+    min-height: 80px;
+    font-size: 20px;
+    max-height: 250px;
+    field-sizing: content;
 }
 
 .input-area button{
     width: 48px;
+    height: 48px;
+    align-items: end;
     border:none;
     border-radius: 15px;
     background: #60a5fa;

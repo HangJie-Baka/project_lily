@@ -118,7 +118,14 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
 
   return (
     <div className="widget">
-      <div className="header">Lily</div>
+      <div className="title">
+        <img
+          src="../public/chibi_avatar.png"
+          alt='avatar'
+        />
+
+        <div className="header">Lily</div>
+      </div>
 
       <ChatMessages
         messages={messages}

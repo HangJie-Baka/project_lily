@@ -19,6 +19,13 @@
     /* background: white; */
     /* border-bottom: 1px solid #dbeafe; */
     color: #2563eb;
-    font-size: 22px;
+    font-size: 4rem;
     font-weight: 700;
+    /* font-family: 'Lucida Handwriting'; */
+}
+
+.title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 }
