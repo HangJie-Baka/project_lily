@@ -4,11 +4,18 @@ import Sidebar from "./components/Sidebar";
 import { API_URL } from "./api/config";
 import { getAllChats, getChatById, createChat, deleteChat } from "./api/chatApi";
 import "./App.css"
+import Companion from "./companion/companion";
 
 function App() {
   const [chats, setChats] = useState([]);
   const [ currentChatId, setCurrentChatId] = useState(null);
   const [messages, setMessages] = useState([]);
+
+  // Handle reply in electron
+  const aiReply = [...messages]
+  .reverse()
+  .find((message) => message.role === "assistant")?.content
+  || "Hello~!";
 
   useEffect(() => {
     const fetchChats = async () => {
@@ -78,17 +85,14 @@ function App() {
         handleDeleteChat={handleDeleteChat}
       />
 
-      {/* <img
-        src="../public/chibi_avatar.png"
-        alt='avatar'
-      /> */}
-
       <ChatPanel
         messages={messages}
         setMessages={setMessages}
         currentChatId={currentChatId}
         setChats={setChats}
       />
+
+      {/* <Companion reply={aiReply} /> */}
     </div>
   );
 }
