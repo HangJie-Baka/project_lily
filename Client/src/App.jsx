@@ -11,6 +11,9 @@ function App() {
   const [ currentChatId, setCurrentChatId] = useState(null);
   const [messages, setMessages] = useState([]);
 
+  // Identify pet mode
+  const isPetMode = new URLSearchParams(window.location.search).get('mode') === 'pet';
+
   // Handle reply in electron
   const aiReply = [...messages]
   .reverse()
@@ -21,6 +24,10 @@ function App() {
     const fetchChats = async () => {
       const data = await getAllChats();
       setChats(data); 
+
+      if (data.length > 0) {
+        setCurrentChatId(data[0]._id);
+      }
     };
 
     fetchChats();
@@ -75,6 +82,13 @@ function App() {
 
   // console.log(currentChatId) //<- debugging the unable to focus issue for textarea
 
+  // Decide which view to return
+  // Pet mode / electron view
+  if (isPetMode) {
+    return <Companion reply={aiReply} />
+  }
+
+  // Webside view
   return (
     <div className="app-container">
       <Sidebar
@@ -91,8 +105,6 @@ function App() {
         currentChatId={currentChatId}
         setChats={setChats}
       />
-
-      {/* <Companion reply={aiReply} /> */}
     </div>
   );
 }

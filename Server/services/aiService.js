@@ -19,7 +19,7 @@ async function askAI({messages, memory = ""}) {
             },
             body:JSON.stringify({
                 // model:"llama3.2:3b",
-                model:"gurubot/girl:3b-q4_K_M",
+                model: "llama3.1:8b",
 
                 messages:[
                     {

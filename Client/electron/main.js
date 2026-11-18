@@ -16,7 +16,8 @@ function createWindow() {
 
     // win.setAlwaysOnTop(true);
 
-    win.loadURL("http://localhost:5173");
+    // Render only the pet mode
+    win.loadURL("http://localhost:5173/?mode=pet");
 }
 
 app.whenReady().then(() => {

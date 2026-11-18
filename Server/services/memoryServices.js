@@ -9,7 +9,7 @@ async function extractMemory(messages) {
             },
 
             body:JSON.stringify({
-                model: "gurubot/girl:3b-q4_K_M",
+                model: "llama3.2:3b",
 
                 messages: [
                     {
