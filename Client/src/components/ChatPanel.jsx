@@ -88,11 +88,28 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
     return playerRef.current;
   };
 
+  const finishReveal = () => {
+    setMessages((prev) => 
+      prev.map((message) => 
+        typeof message.revealed === "number"
+          ? {...message, revealed: undefined}
+          : message
+        )
+      );
+    };
+
   useEffect(() => {
     return () => playerRef.current?.stop();
   }, []);
 
+  const previousChatRef = useRef(currentChatId);
+
   useEffect(() => {
+    if (previousChatRef.current === currentChatId) return;
+
+    previousChatRef.current = currentChatId;
+
+    finishReveal();
     playerRef.current?.stop();
   }, [currentChatId]);
 
@@ -105,6 +122,7 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
     if (!input.trim()) return;
 
     // stopSpeech();
+    finishReveal();
     playerRef.current?.stop();
 
     const userMessage = {
@@ -115,6 +133,7 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
     setInput("");
 
     const updatedMessages = [...messages, userMessage];
+    const aiIndex = updatedMessages.length;
 
     setMessages(updatedMessages);
     
@@ -151,16 +170,34 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
 
       const aiMessage = {
         role: "assistant",
-        content: data.reply
+        content: data.reply,
+        revealed: 0
       };
 
       setMessages((prev) => [...prev, aiMessage]);
 
-      // speak(data.reply);
-      getPlayer().speak(data.reply).catch((error) => {
+      // Reveal the text as she speaks
+      getPlayer().speak(data.reply, {
+        onChunkStart: (chunkIndex) => {
+          setMessages((prev) =>
+            prev.map((message, index) =>
+              index === aiIndex
+                ? { ...message, revealed: chunkIndex + 1 }
+                : message
+            )
+          );
+        }
+      }).catch((error) => {
         console.error("Lily voice error:", error.message);
-      });
 
+        setMessages((prev) =>
+          prev.map((message, index) =>
+            index === aiIndex
+              ? { ...message, revealed: undefined }
+              : message
+          )
+        );
+      });
     }
     finally {
       setLoading(false)

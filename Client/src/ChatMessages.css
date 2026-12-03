@@ -77,3 +77,19 @@
 .edit-action button:hover {
     background-color: rgba(0, 0, 0, 0.3);
 }
+
+.speech-chunk {
+    animation: speech-chunk-in 260ms ease-out both;
+}
+
+@keyframes speech-chunk-in {
+    from {
+        opacity: 0;
+        filter: blur(2px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}

@@ -68,6 +68,7 @@ export function createVoicePlayer() {
     let context = null;
     let generation = 0;
     let sources = [];
+    let timers = [];
     let nextStart = 0;
 
     const getContext = () => {
@@ -90,11 +91,18 @@ export function createVoicePlayer() {
             }
         }
 
+        for (const timer of timers) {
+            clearTimeout(timer);
+        }
+
+        timers = [];
         sources = [];
         nextStart = 0;
     };
 
-    const speak = async(text) => {
+    const speak = async(text, options = {}) => {
+        const {onChunkStart} = options;
+
         stop();
 
         const chunks = splitIntoChunks(text);
@@ -109,7 +117,7 @@ export function createVoicePlayer() {
                 await audio.resume();
             } catch (error) {
                 console.error("Lily voice blocked:", error.message);
-                return;
+                throw error;
             }
         }
 
@@ -126,7 +134,7 @@ export function createVoicePlayer() {
                 blob = await pending;
             } catch (error) {
                 console.error("Lily voice error:", error.message);
-                return;
+                throw error;
             }
 
             if (runId !== generation) return;
@@ -155,6 +163,18 @@ export function createVoicePlayer() {
 
             source.start(startAt);
             sources.push(source);
+
+            if (onChunkStart) {
+                const delay = Math.max(0, (startAt - audio.currentTime) * 1000);
+
+                if (delay < 5) {
+                    onChunkStart(i);
+                } else {
+                    timers.push(setTimeout(() => {
+                        if (runId === generation) onChunkStart(i);
+                    }, delay));
+                }
+            }
 
             nextStart = startAt + buffer.duration;
 
