@@ -4,6 +4,7 @@ const connectDB = require("./config/db");
 const chatRoutes = require("./Routes/chatRoute");
 const memoryRoutes = require("./Routes/memoryRoutes");
 const ttsRoutes = require("./Routes/ttsRoute");
+const {ensureVoicebox} = require("./services/voiceEngine");
 
 const express = require("express");
 const cors = require("cors");
@@ -28,4 +29,8 @@ app.listen(3000, () => {
     console.log(
         "Server running on port 3000."
     );
+});
+
+ensureVoicebox().catch((error) => {
+    console.error("[voice] engine unavailable:", error.message);
 });

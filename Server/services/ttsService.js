@@ -1,4 +1,5 @@
 const {LILY_VOICE} = require("../config/voice");
+const {ensureVoicebox} = require("./voiceEngine");
 
 let cachedProfileId = null
 
@@ -41,6 +42,8 @@ async function synthesize(text, {language} = {}) {
     if (!clean) {
         throw new Error("Nothing left to speak after cleaning");
     }
+
+    await ensureVoicebox();
 
     const profileId = await resolveProfileId();
     const controller = new AbortController();
