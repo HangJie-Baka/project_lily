@@ -3,7 +3,8 @@ import ChatMessages from "./ChatMessages";
 import ChatInput from "./ChatInput";
 import { API_URL } from "../api/config";
 import { sendChatMessage, editMessage } from "../api/chatApi";
-import {requestSpeech} from "../api/ttsApi";
+// import {requestSpeech} from "../api/ttsApi";
+import { createVoicePlayer } from "../voice/voicePlayer";
 import "../ChatPanel.css";
 
 function ChatPanel({messages, setMessages, currentChatId, setChats}) {
@@ -11,71 +12,88 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
   const [loading, setLoading] = useState(false);
 
   const chatEndRef = useRef(null);
-  const audioRef = useRef(null);
-  const speechUrlRef = useRef(null);
+  // const audioRef = useRef(null);
+  // const speechUrlRef = useRef(null);
+  const playerRef = useRef(null);
   const inputRef = useRef(null);
 
-  const stopSpeech = () => {
-    const audio = audioRef.current;
+  // const stopSpeech = () => {
+  //   const audio = audioRef.current;
 
-    if (audio) {
-      audio.pause();
-      audio.currentTime = 0;
-      audioRef.current = null;
+  //   if (audio) {
+  //     audio.pause();
+  //     audio.currentTime = 0;
+  //     audioRef.current = null;
+  //   }
+
+  //   if (speechUrlRef.current) {
+  //     URL.revokeObjectURL(speechUrlRef.current);
+  //     speechUrlRef.current= null;
+  //   }
+  // };
+
+  // const speak = async (text) => {
+  //   if (!text?.trim()) return;
+
+  //   stopSpeech();
+
+  //   try {
+  //     const blob = await requestSpeech(text);
+  //     const url = URL.createObjectURL(blob);
+
+  //     speechUrlRef.current = url;
+
+  //     const audio = new Audio(url);
+
+  //     audioRef.current = audio;
+
+  //     audio.onended = () => {
+  //       if (speechUrlRef.current === url) {
+  //         URL.revokeObjectURL(url);
+  //         speechUrlRef.current = null;
+  //         audioRef.current = null;
+  //       }
+  //     };
+
+  //     await audio.play();
+  //   }
+  //   catch (error) {
+  //     // Browser autoplay block: retry on the next click
+  //     if (error.name === "NotAllowedError" && audioRef.current) {
+  //       const resume = () => {
+  //         audioRef.current?.play().catch(() => {});
+  //       };
+
+  //       window.addEventListener("pointerdown", resume, { once: true });
+  //     }
+  //     else {
+  //       console.error("Lily voice error:", error.message);
+  //     }
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   return () => stopSpeech();
+  // }, []);
+
+  // useEffect(() => {
+  //   stopSpeech();
+  // }, [currentChatId]);
+
+  const getPlayer = () => {
+    if (!playerRef.current) {
+      playerRef.current = createVoicePlayer();
     }
 
-    if (speechUrlRef.current) {
-      URL.revokeObjectURL(speechUrlRef.current);
-      speechUrlRef.current= null;
-    }
-  };
-
-  const speak = async (text) => {
-    if (!text?.trim()) return;
-
-    stopSpeech();
-
-    try {
-      const blob = await requestSpeech(text);
-      const url = URL.createObjectURL(blob);
-
-      speechUrlRef.current = url;
-
-      const audio = new Audio(url);
-
-      audioRef.current = audio;
-
-      audio.onended = () => {
-        if (speechUrlRef.current === url) {
-          URL.revokeObjectURL(url);
-          speechUrlRef.current = null;
-          audioRef.current = null;
-        }
-      };
-
-      await audio.play();
-    }
-    catch (error) {
-      // Browser autoplay block: retry on the next click
-      if (error.name === "NotAllowedError" && audioRef.current) {
-        const resume = () => {
-          audioRef.current?.play().catch(() => {});
-        };
-
-        window.addEventListener("pointerdown", resume, { once: true });
-      }
-      else {
-        console.error("Lily voice error:", error.message);
-      }
-    }
+    return playerRef.current;
   };
 
   useEffect(() => {
-    return () => stopSpeech();
+    return () => playerRef.current?.stop();
   }, []);
 
   useEffect(() => {
-    stopSpeech();
+    playerRef.current?.stop();
   }, [currentChatId]);
 
   useEffect(() => {
@@ -86,7 +104,8 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
     if (loading) return;
     if (!input.trim()) return;
 
-    stopSpeech();
+    // stopSpeech();
+    playerRef.current?.stop();
 
     const userMessage = {
       role: "user",
@@ -137,7 +156,10 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
 
       setMessages((prev) => [...prev, aiMessage]);
 
-      speak(data.reply);
+      // speak(data.reply);
+      getPlayer().speak(data.reply).catch((error) => {
+        console.error("Lily voice error:", error.message);
+      });
 
     }
     finally {
