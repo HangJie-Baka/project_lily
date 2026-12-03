@@ -3,6 +3,7 @@ const connectDB = require("./config/db");
 
 const chatRoutes = require("./Routes/chatRoute");
 const memoryRoutes = require("./Routes/memoryRoutes");
+const ttsRoutes = require("./Routes/ttsRoute");
 
 const express = require("express");
 const cors = require("cors");
@@ -18,6 +19,8 @@ app.use(cors());
 app.use(express.json());
 app.use("/api", chatRoutes);
 app.use("/api", memoryRoutes);
+app.use("/api", ttsRoutes);
+
 // Connect the database via imported code
 connectDB();
 

@@ -18,8 +18,8 @@ async function askAI({messages, memory = ""}) {
                 "Content-Type":"application/json"
             },
             body:JSON.stringify({
-                // model:"llama3.2:3b",
-                model: "llama3.1:8b",
+                model:"llama3.2:3b",
+                // model: "llama3.1:8b",
 
                 messages:[
                     {
