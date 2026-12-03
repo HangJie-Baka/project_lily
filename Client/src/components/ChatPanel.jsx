@@ -3,14 +3,80 @@ import ChatMessages from "./ChatMessages";
 import ChatInput from "./ChatInput";
 import { API_URL } from "../api/config";
 import { sendChatMessage, editMessage } from "../api/chatApi";
-import "../ChatPanel.css"
+import {requestSpeech} from "../api/ttsApi";
+import "../ChatPanel.css";
 
 function ChatPanel({messages, setMessages, currentChatId, setChats}) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
   const chatEndRef = useRef(null);
+  const audioRef = useRef(null);
+  const speechUrlRef = useRef(null);
   const inputRef = useRef(null);
+
+  const stopSpeech = () => {
+    const audio = audioRef.current;
+
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+      audioRef.current = null;
+    }
+
+    if (speechUrlRef.current) {
+      URL.revokeObjectURL(speechUrlRef.current);
+      speechUrlRef.current= null;
+    }
+  };
+
+  const speak = async (text) => {
+    if (!text?.trim()) return;
+
+    stopSpeech();
+
+    try {
+      const blob = await requestSpeech(text);
+      const url = URL.createObjectURL(blob);
+
+      speechUrlRef.current = url;
+
+      const audio = new Audio(url);
+
+      audioRef.current = audio;
+
+      audio.onended = () => {
+        if (speechUrlRef.current === url) {
+          URL.revokeObjectURL(url);
+          speechUrlRef.current = null;
+          audioRef.current = null;
+        }
+      };
+
+      await audio.play();
+    }
+    catch (error) {
+      // Browser autoplay block: retry on the next click
+      if (error.name === "NotAllowedError" && audioRef.current) {
+        const resume = () => {
+          audioRef.current?.play().catch(() => {});
+        };
+
+        window.addEventListener("pointerdown", resume, { once: true });
+      }
+      else {
+        console.error("Lily voice error:", error.message);
+      }
+    }
+  };
+
+  useEffect(() => {
+    return () => stopSpeech();
+  }, []);
+
+  useEffect(() => {
+    stopSpeech();
+  }, [currentChatId]);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -19,6 +85,8 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
   const handleSendMessage = async () => {
     if (loading) return;
     if (!input.trim()) return;
+
+    stopSpeech();
 
     const userMessage = {
       role: "user",
@@ -68,6 +136,8 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
       };
 
       setMessages((prev) => [...prev, aiMessage]);
+
+      speak(data.reply);
 
     }
     finally {
