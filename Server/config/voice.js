@@ -11,6 +11,8 @@ const LILY_VOICE = {
     engine: "kokoro",
     language: "en",
     normalize: true,
+    sttModel: "small",
+    sttLanguage: "en",
     dataDir,
     backendExe: path.join(dataDir, "backends", "cuda", "voicebox-server-cuda.exe"),
     startupTimeoutMs: 30000,

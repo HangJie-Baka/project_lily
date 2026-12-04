@@ -4,7 +4,9 @@ const connectDB = require("./config/db");
 const chatRoutes = require("./Routes/chatRoute");
 const memoryRoutes = require("./Routes/memoryRoutes");
 const ttsRoutes = require("./Routes/ttsRoute");
-const {ensureVoicebox} = require("./services/voiceEngine");
+const transcribeRoute = require("./Routes/TranscribeRoute");
+
+const {warmVoiceModels} = require("./services/voiceEngine");
 
 const express = require("express");
 const cors = require("cors");
@@ -21,6 +23,7 @@ app.use(express.json());
 app.use("/api", chatRoutes);
 app.use("/api", memoryRoutes);
 app.use("/api", ttsRoutes);
+app.use("/api", transcribeRoute);
 
 // Connect the database via imported code
 connectDB();
@@ -31,6 +34,6 @@ app.listen(3000, () => {
     );
 });
 
-ensureVoicebox().catch((error) => {
-    console.error("[voice] engine unavailable:", error.message);
+warmVoiceModels().catch((error) => {
+    console.error("[voice] warm-up failed:", error.message);
 });

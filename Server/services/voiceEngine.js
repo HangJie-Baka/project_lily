@@ -96,6 +96,43 @@ async function ensureVoicebox() {
     await startingPromise;
 }
 
+async function loadModel(modelName) {
+    const res = await fetch(`${LILY_VOICE.baseUrl}/models/load`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({model_name: modelName})
+    });
+
+    if (!res.ok) {
+        const detail = await res.text().catch(()=> "");
+        throw new Error(`load ${modelName} failed: ${res.status} ${detail.slice(0,120)}`);
+    }
+}
+
+async function warmVoiceModels() {
+    await ensureVoicebox();
+
+    const res = await fetch(`${LILY_VOICE.vaseUrl}/models/status`);
+    const data = await res.json();
+    const loaded = new Set(
+        (data.models || [])
+            .filter((model) => model.loaded)
+            .map((model) => model.model_name)
+    );
+
+    for (const modelName of ["kokoro", "whisper-small"]) {
+        if (loaded.has(modelName)) continue;
+
+        const started = Date.now();
+
+        await loadModel(modelName);
+
+        console.log(`[voice] ${modelName} loaded in ${Date.now() - started}ms`);
+    }
+}
+
 function stopEngine() {
     if (!child) return;
 
@@ -119,4 +156,4 @@ process.on("SIGTERM", () => {
     process.exit(0);
 });
 
-module.exports = { ensureVoicebox, stopEngine };
+module.exports = { ensureVoicebox, stopEngine, warmVoiceModels };
