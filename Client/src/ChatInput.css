@@ -8,6 +8,7 @@
     display: flex;
     gap: 10px;
     min-height: 100px;
+    position: relative;
 }
 
 .input-area textarea{
@@ -34,4 +35,32 @@
     background: #60a5fa;
     color: white;
     cursor: pointer;
+}
+
+.mic-btn.recording {
+    background: #ef4444;
+    animation: mic-pulse 1.2s ease-in-out infinite;
+}
+
+.mic-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.voice-error {
+    position: absolute;
+    left: 18px;
+    bottom: 2px;
+    font-size: 13px;
+    color: #b01c1c;
+}
+
+@keyframes mic-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    }
 }

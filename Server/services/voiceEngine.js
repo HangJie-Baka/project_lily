@@ -114,7 +114,7 @@ async function loadModel(modelName) {
 async function warmVoiceModels() {
     await ensureVoicebox();
 
-    const res = await fetch(`${LILY_VOICE.vaseUrl}/models/status`);
+    const res = await fetch(`${LILY_VOICE.baseUrl}/models/status`);
     const data = await res.json();
     const loaded = new Set(
         (data.models || [])
