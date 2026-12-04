@@ -4,7 +4,7 @@ const connectDB = require("./config/db");
 const chatRoutes = require("./Routes/chatRoute");
 const memoryRoutes = require("./Routes/memoryRoutes");
 const ttsRoutes = require("./Routes/ttsRoute");
-const transcribeRoute = require("./Routes/TranscribeRoute");
+const transcribeRoute = require("./Routes/transcribeRoute");
 
 const {warmVoiceModels} = require("./services/voiceEngine");
 

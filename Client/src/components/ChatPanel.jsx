@@ -117,9 +117,13 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  const handleSendMessage = async () => {
+  const handleSendMessage = async (text) => {
     if (loading) return;
-    if (!input.trim()) return;
+    
+    // button clicks pass an event; voice sends pass a string
+    const content = typeof text === "string" ? text.trim() : input.trim();
+
+    if (!content) return;
 
     // stopSpeech();
     finishReveal();
@@ -127,7 +131,7 @@ function ChatPanel({messages, setMessages, currentChatId, setChats}) {
 
     const userMessage = {
       role: "user",
-      content: input
+      content
     };
     
     setInput("");

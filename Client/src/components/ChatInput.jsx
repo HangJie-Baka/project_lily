@@ -35,7 +35,14 @@ function ChatInput({
         const text = await transcribeAudio(audio);
 
         if (text) {
-          setInput((previous) => previous ? `${previous} ${text}`: text);
+          if (loading) {
+            setInput((previous) => previous ? `${previous} ${text}`: text);
+          } else {
+            const outgoing = input.trim()? `${input.trim()} ${text}`: text;
+
+            onSend(outgoing);
+          }
+
           inputRef.current?.focus();
         }
       } catch (error) {
