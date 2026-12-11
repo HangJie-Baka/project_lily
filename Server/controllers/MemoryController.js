@@ -1,4 +1,5 @@
 const Memory = require("../models/memory");
+const { getActiveUserId } = require("../services/identityService");
 
 const getMemory = async (req, res) => {
     try {
@@ -8,7 +9,7 @@ const getMemory = async (req, res) => {
 
         if (!memory) {
             memory = await Memory.create({
-                userId: "demo-user",
+                userId: await getActiveUserId(),
                 memories: []
             });
         }

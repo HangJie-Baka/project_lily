@@ -5,6 +5,7 @@ const chatRoutes = require("./Routes/chatRoute");
 const memoryRoutes = require("./Routes/memoryRoutes");
 const ttsRoutes = require("./Routes/ttsRoute");
 const transcribeRoute = require("./Routes/transcribeRoute");
+const identityRoutes = require("./Routes/identityRoute");
 
 const {warmVoiceModels} = require("./services/voiceEngine");
 
@@ -24,6 +25,7 @@ app.use("/api", chatRoutes);
 app.use("/api", memoryRoutes);
 app.use("/api", ttsRoutes);
 app.use("/api", transcribeRoute);
+app.use("/api", identityRoutes);
 
 // Connect the database via imported code
 connectDB();

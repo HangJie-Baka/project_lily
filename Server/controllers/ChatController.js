@@ -1,12 +1,13 @@
 const Chat = require("../models/Chat");
 const {askAI} = require("../services/aiService");
 const Memory = require("../models/memory");
-const {extractMemory} = require("../services/memoryServices")
+const {extractMemory} = require("../services/memoryServices");
+const { getActiveUserId } = require("../services/identityService");
 
 // Get all chat
 const getAllChats = async (req, res) => {
     try {
-        const userId = "demo-user";
+        const userId = await getActiveUserId();
 
         const chats = await Chat.find({ userId })
             .sort({ updatedAt: -1 })
