@@ -5,11 +5,18 @@ import { API_URL } from "./api/config";
 import { getAllChats, getChatById, createChat, deleteChat } from "./api/chatApi";
 import "./App.css"
 import Companion from "./companion/companion";
+import {getIdentity, selectUser, createUser} from "./api/identityApi";
 
 function App() {
   const [chats, setChats] = useState([]);
   const [ currentChatId, setCurrentChatId] = useState(null);
   const [messages, setMessages] = useState([]);
+  
+  const [identity, setIdentity] = useState({
+    activeUserId: null,
+    acitveUser: null,
+    users: []
+  });
 
   // Identify pet mode
   const isPetMode = new URLSearchParams(window.location.search).get('mode') === 'pet';
@@ -80,6 +87,23 @@ function App() {
     }
   };
 
+  const handleSwitchUser = async (userId) => {
+    const data = await selectUser(userId);
+
+    setIdentity(data);
+    setChats([]);
+    setCurrentChatId(null);
+    setMessages([]);
+
+    await loadChats();
+  };
+
+  const handleAddUser = async (displayName) => {
+    const result = await createUser(displayName);
+
+    await handleSwitchUser(result.user.userId);
+  };
+
   // console.log(currentChatId) //<- debugging the unable to focus issue for textarea
 
   // Decide which view to return
@@ -97,9 +121,13 @@ function App() {
         setCurrentChatId={setCurrentChatId}
         createNewChat={createNewChat}
         handleDeleteChat={handleDeleteChat}
+        identity={identity}
+        onSwitchUser={handleSwitchUser}
+        onAddUser={handleAddUser}
       />
 
       <ChatPanel
+        key={identity.activeUserId || "anonymous"}
         messages={messages}
         setMessages={setMessages}
         currentChatId={currentChatId}

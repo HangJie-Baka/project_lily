@@ -1,11 +1,15 @@
 import "../sidebar.css"
+import UserSwitcher from "./UserSwitcher";
 
 function Sidebar({
     chats, 
     currentChatId,
     setCurrentChatId,
     createNewChat,
-    handleDeleteChat
+    handleDeleteChat,
+    identity,
+    onSwitchUser,
+    onAddUser
 }) {
     // // Toggle Dark Mode
     // const toggleButton = document.getElementById("DarkMode");
@@ -56,9 +60,13 @@ function Sidebar({
                 ))}
 
             </div>
-            {/* <div className="version">
-
-            </div> */}
+            
+            <UserSwitcher
+                activeUserId={identity.activeUserId}
+                users={identity.users}
+                onSwitch={onSwitchUser}
+                onAdd={onAddUser}
+            />
         </div>
     );
 }
